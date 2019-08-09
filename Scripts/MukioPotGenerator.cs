@@ -1,0 +1,146 @@
+﻿using System.Collections.Generic;
+using System;
+using System.Text;
+using System.IO;
+
+namespace MukioI18n
+{
+    public class MukioPotGenerator
+    {
+        public MukioPotGenerator(string projectName, string teamName)
+        {
+            AddInitialHeader(projectName, teamName);
+        }
+        public void AddString(string msg)
+        {
+            entries.Add(new PotTranslate(msg));
+        }
+
+        public void AddString(string msg, string source)
+        {
+            entries.Add(new PotTranslate(msg) { Reference = source });
+        }
+
+        public void AddString(PotTranslate tr)
+        {
+            entries.Add(tr);
+        }
+
+        public void AddHeader(string key, string value)
+        {
+            AddHeader(new PotHeader(key, value));
+        }
+
+        public void AddHeader(PotHeader header)
+        {
+            entries.Add(header);
+        }
+
+        public void AddInitialHeader(string projectName, string teamName)
+        {
+            AddHeader("Project-Id-Version", projectName);
+            // HACK
+            AddHeader("POT-Creation-Date", DateTime.Now.ToString("yyyy-MM-dd hh:mmzz") + "00");
+            AddHeader("Language-Team", teamName);
+            AddHeader("Language", "zh_CN");
+            AddHeader("Content-Type", "text/plain; charset=UTF-8");
+            AddHeader("Content-Transfer-Encoding", "8bit");
+            AddHeader("Plural-Forms", "nplurals=2; plural=n != 1;");
+            AddHeader("X-Poedit-KeywordsList", "GetString;GetPluralString:1,2;GetParticularString:1c,2;GetParticularPluralString:1c,2,3;_;_n:1,2;_p:1c,2;_pn:1c,2,3");
+        }
+
+        public void WriteOut(string path)
+        {
+            using (var stream = File.Open(path, FileMode.Create))
+            {
+                using (StreamWriter streamWriter = new StreamWriter(stream, Encoding.UTF8))
+                {
+                    foreach (var item in entries)
+                    {
+                        streamWriter.WriteLine(item.ToString());
+                    }
+                }
+            }
+        }
+
+        List<PotEntry> entries = new List<PotEntry>();
+    }
+
+    public abstract class PotEntry { }
+
+    public class PotHeader : PotEntry
+    {
+        public string Key;
+        public string Value;
+
+        public override string ToString()
+        {
+            return $"\"{Key}: {Value}\\n\"";
+        }
+
+        public PotHeader() { }
+        public PotHeader(string key, string value)
+        {
+            Key = key;
+            Value = value;
+        }
+    }
+
+    public class PotTranslate : PotEntry
+    {
+        public string MsgID = null;
+        public string Reference = null;
+        public string Comment = null;
+
+        public PotTranslate(string textID)
+        {
+            MsgID = textID;
+        }
+
+        public override string ToString()
+        {
+            StringBuilder sb = new StringBuilder();
+            if (!string.IsNullOrEmpty(Comment))
+            {
+                sb.Append("# ");
+                sb.Append(Comment);
+                sb.Append("\n");
+            }
+            if (!string.IsNullOrEmpty(Reference))
+            {
+                sb.Append("#: ");
+                sb.Append(Reference);
+                sb.Append("\n");
+            }
+
+            sb.Append("msgid ");
+            appendStr(sb, MsgID);
+            sb.Append("msgstr \"\"\n");
+
+            return sb.ToString();
+        }
+
+        private void appendStr(StringBuilder sb, string str)
+        {
+            if (str.Contains("\n"))
+            {
+                sb.Append("\"\"\n");
+                var strs = str.Split('\n');
+                for (int i = 0; i < strs.Length; i++)
+                {
+                    sb.Append("\"");
+                    sb.Append(strs[i]);
+                    if (i < strs.Length - 1 || str.EndsWith("\n")) sb.Append("\\n");
+                    sb.Append("\"\n");
+                }
+            }
+            else
+            {
+                sb.Append("\"");
+                sb.Append(str);
+                sb.Append("\"\n");
+            }
+        }
+    }
+}
+
