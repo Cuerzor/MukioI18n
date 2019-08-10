@@ -8,7 +8,7 @@ using System;
 
 namespace MukioI18n
 {
-    public class MukioI18n
+    public class I18n
     {
         /// <summary>
         /// 载入一个语言翻译文件
@@ -49,9 +49,9 @@ namespace MukioI18n
 
         Dictionary<string, ICatalog> Catalogs = new Dictionary<string, ICatalog>();
 
-        public static MukioI18n Instance;
+        public static I18n Instance;
 
-        public MukioI18n()
+        public I18n()
         {
             Instance = this;
         }

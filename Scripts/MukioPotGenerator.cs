@@ -7,22 +7,31 @@ namespace MukioI18n
 {
     public class MukioPotGenerator
     {
-        public MukioPotGenerator(string projectName, string teamName)
+        bool removeDuplicate = true;
+        HashSet<string> keySet = new HashSet<string>();
+        public MukioPotGenerator(string projectName, string teamName, bool allowDup = false)
         {
             AddInitialHeader(projectName, teamName);
+            removeDuplicate = !allowDup;
         }
         public void AddString(string msg)
         {
-            entries.Add(new PotTranslate(msg));
+            AddString(new PotTranslate(msg));
         }
 
         public void AddString(string msg, string source)
         {
-            entries.Add(new PotTranslate(msg) { Reference = source });
+            AddString(new PotTranslate(msg) { Reference = source });
         }
 
         public void AddString(PotTranslate tr)
         {
+            if (keySet.Contains(tr.MsgID) && removeDuplicate)
+            {
+                return;
+            }
+
+            keySet.Add(tr.MsgID);
             entries.Add(tr);
         }
 
