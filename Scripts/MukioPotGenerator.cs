@@ -32,6 +32,11 @@ namespace MukioI18n
             }
 
             keySet.Add(tr.MsgID);
+            addString(tr);
+        }
+
+        void addString(PotTranslate tr)
+        {
             entries.Add(tr);
         }
 
@@ -47,6 +52,7 @@ namespace MukioI18n
 
         public void AddInitialHeader(string projectName, string teamName)
         {
+            addString(new PotTranslate("") { Flag = "fuzzy" });
             AddHeader("Project-Id-Version", projectName);
             // HACK
             AddHeader("POT-Creation-Date", DateTime.Now.ToString("yyyy-MM-dd hh:mmzz") + "00");
@@ -100,6 +106,7 @@ namespace MukioI18n
         public string MsgID = null;
         public string Reference = null;
         public string Comment = null;
+        public string Flag = null;
 
         public PotTranslate(string textID)
         {
@@ -113,6 +120,12 @@ namespace MukioI18n
             {
                 sb.Append("# ");
                 sb.Append(Comment);
+                sb.Append("\n");
+            }
+            if (!string.IsNullOrEmpty(Flag))
+            {
+                sb.Append("#, ");
+                sb.Append(Flag);
                 sb.Append("\n");
             }
             if (!string.IsNullOrEmpty(Reference))
