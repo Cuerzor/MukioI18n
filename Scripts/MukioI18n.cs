@@ -92,6 +92,11 @@ namespace MukioI18n
         /// </summary>
         public event Action OnLanguageChange;
 
+        /// <summary>
+        /// 翻译
+        /// </summary>
+        /// <param name="text"></param>
+        /// <returns></returns>
         public static string _(string text)
         {
             return Instance.GetCatalog().GetString(text);
@@ -102,6 +107,13 @@ namespace MukioI18n
             return Instance.GetCatalog().GetString(text, args);
         }
 
+        /// <summary>
+        /// 复数形式的翻译
+        /// </summary>
+        /// <param name="text"></param>
+        /// <param name="pluralText"></param>
+        /// <param name="n"></param>
+        /// <returns></returns>
         public static string _n(string text, string pluralText, long n)
         {
             return Instance.GetCatalog().GetPluralString(text, pluralText, n);
@@ -112,6 +124,12 @@ namespace MukioI18n
             return Instance.GetCatalog().GetPluralString(text, pluralText, n, args);
         }
 
+        /// <summary>
+        /// 带上下文的翻译
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="text"></param>
+        /// <returns></returns>
         public static string _p(string context, string text)
         {
             return Instance.GetCatalog().GetParticularString(context, text);
@@ -121,7 +139,14 @@ namespace MukioI18n
         {
             return Instance.GetCatalog().GetParticularString(context, text, args);
         }
-
+        /// <summary>
+        /// 带上下文和复数形式的翻译
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="text"></param>
+        /// <param name="pluralText"></param>
+        /// <param name="n"></param>
+        /// <returns></returns>
         public static string _pn(string context, string text, string pluralText, long n)
         {
             return Instance.GetCatalog().GetParticularPluralString(context, text, pluralText, n);
