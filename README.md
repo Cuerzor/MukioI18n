@@ -16,4 +16,28 @@
 
 ## 工具类
 
-这里应该有一些方便的工具类便于使用的……（
+### TranslateMsg
+
+一个用于标记代码中需要翻译文本的Attribute。用法如下：
+
+```C#
+[TranslateMsg]
+const string MessageA = "待翻译的文本"; // 标记翻译文本
+
+obj.SetMsg(MukioI18n._(MessageA)); // 调用翻译
+```
+
+这么标记后，调用 TranslateMsgAttributeFinder.FindAll() 即可查找代码中所有标记了的翻译文本。
+
+### TranslateComponent<T>
+
+用于翻译UI界面静态字段的组件。
+
+内部有两个需要实现的方法，分别是：
+- getKeyInner: 获取此组件需要翻译的文本
+- Translate: 翻译这个组件文本
+
+### UITextTranslator
+
+这个是UGUI.Text的翻译组件，实现了上面所述的功能。
+

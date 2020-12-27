@@ -19,6 +19,12 @@
             Current catalog locale.
             </summary>
         </member>
+        <member name="P:NGettext.Catalog.FormatProvider">
+            <summary>
+            Current format provider.
+            Current catalog culture format provider will be used by default.
+            </summary>
+        </member>
         <member name="P:NGettext.Catalog.Translations">
             <summary>
             Loaded raw translation strings.
@@ -201,6 +207,13 @@
             </summary>
             <param name="messageId"></param>
             <returns>Returns all translations for given <paramref name="messageId"/> or null if not found.</returns>
+        </member>
+        <member name="M:NGettext.Catalog.IsTranslationExist(System.String)">
+            <summary>
+            Checks whether given message ID is present in the loaded translation list.
+            </summary>
+            <param name="messageId"></param>
+            <returns></returns>
         </member>
         <member name="T:NGettext.ICatalog">
             <summary>

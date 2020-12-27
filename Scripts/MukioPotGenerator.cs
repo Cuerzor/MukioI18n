@@ -66,13 +66,25 @@ namespace MukioI18n
 
         public void WriteOut(string path)
         {
+            var dir = Path.GetDirectoryName(path);
+            if (!Directory.Exists(dir))
+                Directory.CreateDirectory(dir);
+
+            bool headerFlag = false;
+            
             using (var stream = File.Open(path, FileMode.Create))
             {
                 using (StreamWriter streamWriter = new StreamWriter(stream, Encoding.UTF8))
                 {
                     foreach (var item in entries)
                     {
+                        // HACK: 在Header后面添加一行换行
+                        if (headerFlag && !(item is PotHeader))
+                            streamWriter.WriteLine("");
+
                         streamWriter.WriteLine(item.ToString());
+
+                        headerFlag = item is PotHeader;
                     }
                 }
             }
@@ -103,14 +115,52 @@ namespace MukioI18n
 
     public class PotTranslate : PotEntry
     {
+        /// <summary>
+        /// 翻译标签（原文）
+        /// </summary>
         public string MsgID = null;
+        /// <summary>
+        /// 参考来源
+        /// </summary>
         public string Reference = null;
+        /// <summary>
+        /// 注释
+        /// </summary>
         public string Comment = null;
+        /// <summary>
+        /// （特殊）标志
+        /// </summary>
         public string Flag = null;
 
+        /// <summary>
+        /// 新建一个翻译条目
+        /// </summary>
+        /// <param name="textID">翻译内容</param>
         public PotTranslate(string textID)
         {
             MsgID = textID;
+        }
+        /// <summary>
+        /// 新建一个翻译条目
+        /// </summary>
+        /// <param name="textID">翻译内容</param>
+        /// <param name="reference">参考用上下文</param>
+        public PotTranslate(string textID, string reference)
+        {
+            MsgID = textID;
+            Reference = reference;
+        }
+        /// <summary>
+        /// 新建一个翻译条目
+        /// </summary>
+        /// <param name="textID">翻译内容</param>
+        /// <param name="reference">参考上下文</param>
+        /// <param name="comment">注释</param>
+        public PotTranslate(string textID, string reference, string comment)
+        {
+            MsgID = textID;
+            Reference = reference;
+            Comment = comment;
         }
 
         public override string ToString()

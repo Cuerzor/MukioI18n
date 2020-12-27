@@ -17,23 +17,4 @@ namespace MukioI18n
             return Component.text;
         }
     }
-
-    [System.AttributeUsage(System.AttributeTargets.Class, Inherited = false, AllowMultiple = true)]
-    public class TranslateMsgAttribute : System.Attribute
-    {
-        // See the attribute guidelines at 
-        //  http://go.microsoft.com/fwlink/?LinkId=85236
-        readonly string message;
-
-        // This is a positional argument
-        public TranslateMsgAttribute(string message)
-        {
-            this.message = message;
-        }
-
-        public string Message
-        {
-            get { return message; }
-        }
-    }
 }
