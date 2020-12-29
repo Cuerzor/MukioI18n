@@ -11,7 +11,7 @@ namespace MukioI18n
     public class I18n
     {
         /// <summary>
-        /// 载入一个语言翻译文件
+        /// 载入一个目录下的指定语言的翻译文件
         /// </summary>
         /// <param name="directory"></param>
         /// <param name="culture"></param>
@@ -23,7 +23,17 @@ namespace MukioI18n
                 throw new FileNotFoundException($"没有找到对应的语言文件。目录{directory}，语言{culture}", fullPath);
             }
 
-            using (var stream = File.OpenRead(fullPath))
+            LoadFile(fullPath, culture);
+        }
+
+        /// <summary>
+        /// 加载一个语言翻译文件
+        /// </summary>
+        /// <param name="file"></param>
+        /// <param name="culture"></param>
+        public void LoadFile(string file, CultureInfo culture)
+        {
+            using (var stream = File.OpenRead(file))
             {
                 var catalog = new Catalog(stream, culture);
                 if (!Catalogs.ContainsKey(culture.Name))
