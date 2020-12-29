@@ -9,21 +9,40 @@ namespace MukioI18n
     {
         bool removeDuplicate = true;
         HashSet<string> keySet = new HashSet<string>();
+        /// <summary>
+        /// 新建一个Pot生成器
+        /// </summary>
+        /// <param name="projectName">项目名称</param>
+        /// <param name="teamName">翻译团队名称</param>
+        /// <param name="allowDup">是否允许重复的翻译文本</param>
         public MukioPotGenerator(string projectName, string teamName, bool allowDup = false)
         {
             AddInitialHeader(projectName, teamName);
             removeDuplicate = !allowDup;
         }
+        /// <summary>
+        /// 添加一行翻译文本
+        /// </summary>
+        /// <param name="msg"></param>
         public void AddString(string msg)
         {
             AddString(new PotTranslate(msg));
         }
 
-        public void AddString(string msg, string source)
+        /// <summary>
+        /// 添加一行翻译文本
+        /// </summary>
+        /// <param name="msg">文本</param>
+        /// <param name="reference">文本参考来源</param>
+        public void AddString(string msg, string reference)
         {
-            AddString(new PotTranslate(msg) { Reference = source });
+            AddString(new PotTranslate(msg, reference));
         }
 
+        /// <summary>
+        /// 添加一行翻译文本
+        /// </summary>
+        /// <param name="tr"></param>
         public void AddString(PotTranslate tr)
         {
             if (keySet.Contains(tr.MsgID) && removeDuplicate)
@@ -40,16 +59,30 @@ namespace MukioI18n
             entries.Add(tr);
         }
 
+        /// <summary>
+        /// 添加一个翻译文件头
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
         public void AddHeader(string key, string value)
         {
             AddHeader(new PotHeader(key, value));
         }
 
+        /// <summary>
+        /// 添加一个翻译文件头
+        /// </summary>
+        /// <param name="header"></param>
         public void AddHeader(PotHeader header)
         {
             entries.Add(header);
         }
 
+        /// <summary>
+        /// 添加初始的Header
+        /// </summary>
+        /// <param name="projectName"></param>
+        /// <param name="teamName"></param>
         public void AddInitialHeader(string projectName, string teamName)
         {
             addString(new PotTranslate("") { Flag = "fuzzy" });
@@ -64,6 +97,10 @@ namespace MukioI18n
             AddHeader("X-Poedit-KeywordsList", "GetString;GetPluralString:1,2;GetParticularString:1c,2;GetParticularPluralString:1c,2,3;_;_n:1,2;_p:1c,2;_pn:1c,2,3");
         }
 
+        /// <summary>
+        /// 写出Pot文件到指定目录
+        /// </summary>
+        /// <param name="path"></param>
         public void WriteOut(string path)
         {
             var dir = Path.GetDirectoryName(path);
@@ -168,9 +205,13 @@ namespace MukioI18n
             StringBuilder sb = new StringBuilder();
             if (!string.IsNullOrEmpty(Comment))
             {
-                sb.Append("# ");
-                sb.Append(Comment);
-                sb.Append("\n");
+                var strs = Comment.Split('\n');
+                foreach (var str in strs)
+                {
+                    sb.Append("# ");
+                    sb.Append(str);
+                    sb.Append("\n");
+                }
             }
             if (!string.IsNullOrEmpty(Flag))
             {
@@ -180,9 +221,13 @@ namespace MukioI18n
             }
             if (!string.IsNullOrEmpty(Reference))
             {
-                sb.Append("#: ");
-                sb.Append(Reference);
-                sb.Append("\n");
+                var strs = Reference.Split('\n');
+                foreach (var str in strs)
+                {
+                    sb.Append("#: ");
+                    sb.Append(str);
+                    sb.Append("\n");
+                }
             }
 
             sb.Append("msgid ");
