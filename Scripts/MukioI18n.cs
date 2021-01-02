@@ -20,7 +20,11 @@ namespace MukioI18n
             var fullPath = Path.Combine(directory, culture.Name + ".mo");
             if (!File.Exists(fullPath))
             {
-                throw new FileNotFoundException($"没有找到对应的语言文件。目录{directory}，语言{culture}", fullPath);
+                fullPath = Path.Combine(directory, culture.Name.Replace("-", "_") + ".mo");
+            }
+            if (!File.Exists(fullPath))
+            {
+                throw new FileNotFoundException($"没有找到语言{culture}对应的文件。路径：{fullPath}", fullPath);
             }
 
             LoadFile(fullPath, culture);
@@ -58,14 +62,7 @@ namespace MukioI18n
         }
 
         Dictionary<string, ICatalog> Catalogs = new Dictionary<string, ICatalog>();
-
-        public static I18n Instance;
-
-        public I18n()
-        {
-            Instance = this;
-        }
-
+        
         /// <summary>
         /// 获取指定语言的翻译信息
         /// </summary>
@@ -107,14 +104,14 @@ namespace MukioI18n
         /// </summary>
         /// <param name="text"></param>
         /// <returns></returns>
-        public static string _(string text)
+        public string _(string text)
         {
-            return Instance.GetCatalog().GetString(text);
+            return GetCatalog().GetString(text);
         }
 
-        public static string _(string text, params object[] args)
+        public string _(string text, params object[] args)
         {
-            return Instance.GetCatalog().GetString(text, args);
+            return GetCatalog().GetString(text, args);
         }
 
         /// <summary>
@@ -124,14 +121,14 @@ namespace MukioI18n
         /// <param name="pluralText"></param>
         /// <param name="n"></param>
         /// <returns></returns>
-        public static string _n(string text, string pluralText, long n)
+        public string _n(string text, string pluralText, long n)
         {
-            return Instance.GetCatalog().GetPluralString(text, pluralText, n);
+            return GetCatalog().GetPluralString(text, pluralText, n);
         }
 
-        public static string _n(string text, string pluralText, long n, params object[] args)
+        public string _n(string text, string pluralText, long n, params object[] args)
         {
-            return Instance.GetCatalog().GetPluralString(text, pluralText, n, args);
+            return GetCatalog().GetPluralString(text, pluralText, n, args);
         }
 
         /// <summary>
@@ -140,14 +137,14 @@ namespace MukioI18n
         /// <param name="context"></param>
         /// <param name="text"></param>
         /// <returns></returns>
-        public static string _p(string context, string text)
+        public string _p(string context, string text)
         {
-            return Instance.GetCatalog().GetParticularString(context, text);
+            return GetCatalog().GetParticularString(context, text);
         }
 
-        public static string _p(string context, string text, params object[] args)
+        public string _p(string context, string text, params object[] args)
         {
-            return Instance.GetCatalog().GetParticularString(context, text, args);
+            return GetCatalog().GetParticularString(context, text, args);
         }
         /// <summary>
         /// 带上下文和复数形式的翻译
@@ -157,14 +154,14 @@ namespace MukioI18n
         /// <param name="pluralText"></param>
         /// <param name="n"></param>
         /// <returns></returns>
-        public static string _pn(string context, string text, string pluralText, long n)
+        public string _pn(string context, string text, string pluralText, long n)
         {
-            return Instance.GetCatalog().GetParticularPluralString(context, text, pluralText, n);
+            return GetCatalog().GetParticularPluralString(context, text, pluralText, n);
         }
 
-        public static string _pn(string context, string text, string pluralText, long n, params object[] args)
+        public string _pn(string context, string text, string pluralText, long n, params object[] args)
         {
-            return Instance.GetCatalog().GetParticularPluralString(context, text, pluralText, n, args);
+            return GetCatalog().GetParticularPluralString(context, text, pluralText, n, args);
         }
     }
 }

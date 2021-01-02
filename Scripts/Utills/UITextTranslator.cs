@@ -9,7 +9,7 @@ namespace MukioI18n
     {
         public override void Translate()
         {
-            Component.text = I18n._(Key);
+            Component.text = provider.i18n._(Key);
         }
 
         protected override string getKeyInner()

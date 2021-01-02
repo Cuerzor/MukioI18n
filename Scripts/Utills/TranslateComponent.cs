@@ -10,6 +10,11 @@ namespace MukioI18n
         string Path { get; }
     }
 
+    public interface ITranslationProvider
+    {
+        I18n i18n { get; }
+    }
+
     public abstract class TranslateComponent<T> : MonoBehaviour, ITranslateComponent where T : MonoBehaviour
     {
         T _component = null;
@@ -20,6 +25,30 @@ namespace MukioI18n
                 if (_component == null)
                     _component = GetComponent<T>();
                 return _component;
+            }
+        }
+
+        ITranslationProvider _provider;
+
+        public ITranslationProvider provider
+        {
+            get
+            {
+                // 在父物体或场景根寻找翻译提供者
+                if (_provider == null)
+                {
+                    _provider = GetComponentInParent<ITranslationProvider>();
+                    if (_provider == null)
+                    {
+                        var rootObjs = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+                        foreach (var obj in rootObjs)
+                        {
+                            _provider = obj.GetComponent<ITranslationProvider>();
+                            if (_provider != null) break;
+                        }
+                    }
+                }
+                return _provider;
             }
         }
 
@@ -41,12 +70,12 @@ namespace MukioI18n
         private void Awake()
         {
             _key = getKeyInner();
-            I18n.Instance.OnLanguageChange += tryTranslate;
+            provider.i18n.OnLanguageChange += tryTranslate;
         }
 
         void OnDestroy()
         {
-            I18n.Instance.OnLanguageChange -= tryTranslate;
+            provider.i18n.OnLanguageChange -= tryTranslate;
         }
 
         void tryTranslate()
