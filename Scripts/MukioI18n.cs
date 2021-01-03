@@ -61,6 +61,19 @@ namespace MukioI18n
             Load(Path.Combine(Application.streamingAssetsPath, "i18n"), culture);
         }
 
+        /// <summary>
+        /// 添加一个空的Catalog
+        /// </summary>
+        /// <param name="culture"></param>
+        public void AddEmpty(CultureInfo culture)
+        {
+            var catalog = new Catalog(culture);
+            if (!Catalogs.ContainsKey(culture.Name))
+            {
+                Catalogs.Add(culture.Name, catalog);
+            }
+        }
+
         Dictionary<string, ICatalog> Catalogs = new Dictionary<string, ICatalog>();
         
         /// <summary>
@@ -109,6 +122,12 @@ namespace MukioI18n
             return GetCatalog().GetString(text);
         }
 
+        /// <summary>
+        /// 翻译
+        /// </summary>
+        /// <param name="text">带有占位符的源文本，占位符为%s或者%1,%2...</param>
+        /// <param name="args">替换翻译文本内的占位符</param>
+        /// <returns></returns>
         public string _(string text, params object[] args)
         {
             return GetCatalog().GetString(text, args);
