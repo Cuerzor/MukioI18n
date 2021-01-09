@@ -92,6 +92,11 @@ namespace MukioI18n
         /// <returns></returns>
         public ICatalog GetCatalog()
         {
+            if (!Catalogs.ContainsKey(defaultLang.Name))
+            {
+                Debug.LogError($"尝试访问语言{defaultLang.Name}，但未找到");
+                return new Catalog();
+            }
             return Catalogs[defaultLang.Name];
         }
 
