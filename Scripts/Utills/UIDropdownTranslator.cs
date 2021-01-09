@@ -1,0 +1,34 @@
+﻿using System.Collections.Generic;
+using UnityEngine.UI;
+
+namespace MukioI18n
+{
+    public class UIDropdownTranslator : TranslateComponent<Dropdown>
+    {
+        List<string> keys = new List<string>();
+        public override void Translate()
+        {
+            List<Dropdown.OptionData> options = new List<Dropdown.OptionData>();
+            foreach (var key in keys)
+            {
+                options.Add(new Dropdown.OptionData(provider.i18n._(key)));
+            }
+            Component.options = options;
+            Component.RefreshShownValue();
+        }
+
+        protected override string getKeyInner()
+        {
+            return null;
+        }
+
+        protected override IEnumerable<string> getKeysInner()
+        {
+            foreach (var option in Component.options)
+            {
+                keys.Add(option.text);
+            }
+            return keys;
+        }
+    }
+}

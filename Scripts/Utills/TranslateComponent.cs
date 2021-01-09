@@ -1,12 +1,14 @@
 ﻿using UnityEngine;
 using System;
 using System.Text;
+using System.Collections.Generic;
 
 namespace MukioI18n
 {
     public interface ITranslateComponent
     {
         string Key { get; }
+        IEnumerable<string> Keys { get; }
         string Path { get; }
     }
 
@@ -63,7 +65,20 @@ namespace MukioI18n
             }
         }
 
+        public IEnumerable<string> Keys
+        {
+            get
+            {
+                return getKeysInner();
+            }
+        }
+
         abstract protected string getKeyInner();
+
+        virtual protected IEnumerable<string> getKeysInner()
+        {
+            return null;
+        }
 
         public abstract void Translate();
 
