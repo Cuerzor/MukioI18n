@@ -111,7 +111,8 @@ namespace MukioI18n
             
             using (var stream = File.Open(path, FileMode.Create))
             {
-                using (StreamWriter streamWriter = new StreamWriter(stream, Encoding.UTF8))
+                Encoding utf8WithoutBom = new UTF8Encoding(false);
+                using (StreamWriter streamWriter = new StreamWriter(stream, utf8WithoutBom))
                 {
                     foreach (var item in entries)
                     {
