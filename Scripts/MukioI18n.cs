@@ -130,7 +130,7 @@ namespace MukioI18n
         /// <summary>
         /// 翻译
         /// </summary>
-        /// <param name="text">带有占位符的源文本，占位符为%s或者%1,%2...</param>
+        /// <param name="text">带有占位符的源文本，占位符为{0},{1}...</param>
         /// <param name="args">替换翻译文本内的占位符</param>
         /// <returns></returns>
         public string _(string text, params object[] args)
