@@ -8,6 +8,11 @@ namespace MukioI18n
         List<string> keys = new List<string>();
         public override void Translate()
         {
+            if (keys.Count == 0)
+            {
+                getKeysInner();
+            }
+
             List<Dropdown.OptionData> options = new List<Dropdown.OptionData>();
             foreach (var key in keys)
             {
