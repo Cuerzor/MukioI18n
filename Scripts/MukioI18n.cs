@@ -5,6 +5,7 @@ using NGettext;
 using System.Globalization;
 using System.IO;
 using System;
+using UnityEngine.Networking;
 
 namespace MukioI18n
 {
@@ -18,16 +19,22 @@ namespace MukioI18n
         public void Load(string directory, CultureInfo culture)
         {
             var fullPath = Path.Combine(directory, culture.Name + ".mo");
-            if (!File.Exists(fullPath))
+            try
             {
-                fullPath = Path.Combine(directory, culture.Name.Replace("-", "_") + ".mo");
+                LoadFile(fullPath, culture);
             }
-            if (!File.Exists(fullPath))
+            catch
             {
-                throw new FileNotFoundException($"没有找到语言{culture}对应的文件。路径：{fullPath}", fullPath);
+                try
+                {
+                    fullPath = Path.Combine(directory, culture.Name.Replace("-", "_") + ".mo");
+                    LoadFile(fullPath, culture);
+                }
+                catch (FileNotFoundException)
+                {
+                    throw new FileNotFoundException($"没有找到语言{culture}对应的文件。路径：{fullPath}", fullPath);
+                }
             }
-
-            LoadFile(fullPath, culture);
         }
 
         /// <summary>
@@ -37,19 +44,49 @@ namespace MukioI18n
         /// <param name="culture"></param>
         public void LoadFile(string file, CultureInfo culture)
         {
-            using (var stream = File.OpenRead(file))
+            Stream stream;
+
+            if (Application.platform == RuntimePlatform.Android)
             {
-                var catalog = new Catalog(stream, culture);
-                if (!Catalogs.ContainsKey(culture.Name))
+                UnityWebRequest request = UnityWebRequest.Get(file);
+                var op = request.SendWebRequest();
+                while (!op.isDone) ;
+
+                if (op.webRequest.isNetworkError)
                 {
-                    Catalogs.Add(culture.Name, catalog);
+                    throw new Exception(op.webRequest.error);
                 }
-                else
+                if (op.webRequest.isHttpError)
                 {
-                    Debug.LogWarning("重复载入了语言文件");
-                    Catalogs[culture.Name] = catalog;
+                    if (op.webRequest.responseCode == 404)
+                    {
+                        throw new FileNotFoundException($"Unable to load file {file}", file); ;
+                    }
+                    else
+                    {
+                        throw new Exception(op.webRequest.error);
+                    }
                 }
+                var data = op.webRequest.downloadHandler.data;
+                stream = new MemoryStream(data);
             }
+            else
+            {
+                stream = File.OpenRead(file);
+            }
+
+            var catalog = new Catalog(stream, culture);
+            if (!Catalogs.ContainsKey(culture.Name))
+            {
+                Catalogs.Add(culture.Name, catalog);
+            }
+            else
+            {
+                Debug.LogWarning("重复载入了语言文件");
+                Catalogs[culture.Name] = catalog;
+            }
+
+            stream.Close();
         }
 
         /// <summary>
@@ -75,7 +112,7 @@ namespace MukioI18n
         }
 
         Dictionary<string, ICatalog> Catalogs = new Dictionary<string, ICatalog>();
-        
+
         /// <summary>
         /// 获取指定语言的翻译信息
         /// </summary>
