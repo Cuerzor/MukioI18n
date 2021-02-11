@@ -9,6 +9,9 @@ namespace MukioI18n
     {
         string Key { get; }
         IEnumerable<string> Keys { get; }
+
+        string Comment { get; }
+
         string Path { get; }
     }
 
@@ -79,6 +82,19 @@ namespace MukioI18n
         {
             return null;
         }
+
+        string _comment;
+        public string Comment
+        {
+            get
+            {
+                if (_comment == null)
+                    _comment = getCommentInner();
+                return _comment;
+            }
+        }
+
+        abstract protected string getCommentInner();
 
         public abstract void Translate();
 

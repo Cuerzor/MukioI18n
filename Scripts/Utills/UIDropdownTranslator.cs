@@ -1,10 +1,15 @@
 ﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace MukioI18n
 {
     public class UIDropdownTranslator : TranslateComponent<Dropdown>
     {
+        [SerializeField]
+        string comment;
+
+
         List<string> keys = new List<string>();
         public override void Translate()
         {
@@ -20,6 +25,11 @@ namespace MukioI18n
             }
             Component.options = options;
             Component.RefreshShownValue();
+        }
+
+        protected override string getCommentInner()
+        {
+            return comment;
         }
 
         protected override string getKeyInner()
