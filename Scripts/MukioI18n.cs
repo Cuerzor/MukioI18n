@@ -6,10 +6,75 @@ using System.Globalization;
 using System.IO;
 using System;
 using UnityEngine.Networking;
+using System.Threading.Tasks;
 
 namespace MukioI18n
 {
-    public class I18n
+    /// <summary>
+    /// 翻译接口
+    /// </summary>
+    public interface ITranslator
+    {
+        /// <summary>
+        /// 翻译
+        /// </summary>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        string _(string text);
+        /// <summary>
+        /// 翻译
+        /// </summary>
+        /// <param name="text">带有占位符的源文本，占位符为{0},{1}...</param>
+        /// <param name="args">替换翻译文本内的占位符</param>
+        /// <returns></returns>
+        string _(string text, params object[] args);
+        /// <summary>
+        /// 复数形式的翻译
+        /// </summary>
+        /// <param name="text">单数形式文本</param>
+        /// <param name="pluralText">复数形式文本</param>
+        /// <param name="n">当前数字</param>
+        /// <returns></returns>
+        string _n(string text, string pluralText, long n);
+        /// <summary>
+        /// 复数形式的翻译
+        /// </summary>
+        /// <param name="text">单数形式文本</param>
+        /// <param name="pluralText">复数形式文本</param>
+        /// <param name="n">当前数字</param>
+        /// <param name="args"></param>
+        /// <returns></returns>
+        string _n(string text, string pluralText, long n, params object[] args);
+        /// <summary>
+        /// 带上下文的翻译
+        /// </summary>
+        /// <param name="context">上下文</param>
+        /// <param name="text">源文本</param>
+        /// <returns></returns>
+        string _p(string context, string text);
+        /// <summary>
+        /// 带上下文的翻译
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="text"></param>
+        /// <param name="args"></param>
+        /// <returns></returns>
+        string _p(string context, string text, params object[] args);
+
+        /// <summary>
+        /// 带上下文和复数形式的翻译
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="text"></param>
+        /// <param name="pluralText"></param>
+        /// <param name="n"></param>
+        /// <returns></returns>
+        string _pn(string context, string text, string pluralText, long n);
+
+        string _pn(string context, string text, string pluralText, long n, params object[] args);
+    }
+
+    public class I18n : ITranslator
     {
         /// <summary>
         /// 载入一个目录下的指定语言的翻译文件
@@ -35,6 +100,19 @@ namespace MukioI18n
                     throw new FileNotFoundException($"没有找到语言{culture}对应的文件。路径：{fullPath}", fullPath);
                 }
             }
+        }
+
+        /// <summary>
+        /// 异步加载文件
+        /// </summary>
+        /// <param name="file"></param>
+        /// <param name="culture"></param>
+        /// <returns></returns>
+        public Task LoadFileAsync(string file, CultureInfo culture)
+        {
+            return Task.Run(() => {
+                LoadFile(file, culture);
+            });
         }
 
         /// <summary>
@@ -129,30 +207,48 @@ namespace MukioI18n
         /// <returns></returns>
         public ICatalog GetCatalog()
         {
-            if (!Catalogs.ContainsKey(defaultLang.Name))
+            if (!Catalogs.ContainsKey(CurrentLang.Name))
             {
-                Debug.LogError($"尝试访问语言{defaultLang.Name}，但未找到");
+                Debug.LogError($"尝试访问语言{CurrentLang.Name}，但未找到");
                 return new Catalog();
             }
-            return Catalogs[defaultLang.Name];
+            return Catalogs[CurrentLang.Name];
         }
 
-        CultureInfo defaultLang = null;
+        /// <summary>
+        /// 当前语言
+        /// </summary>
+        public CultureInfo CurrentLang { get; private set; } = null;
 
         /// <summary>
-        /// 设置默认语言
+        /// 设置当前语言
         /// </summary>
         /// <param name="info"></param>
-        public void SetDefaultLang(CultureInfo info)
+        public void SetLang(CultureInfo info)
         {
-            defaultLang = info;
+            CurrentLang = info;
             OnLanguageChange?.Invoke();
         }
 
         /// <summary>
-        /// 默认语言发生改变
+        /// 当前语言发生改变
         /// </summary>
         public event Action OnLanguageChange;
+
+        /// <summary>
+        /// 卸载语言
+        /// </summary>
+        /// <remarks>
+        /// 其实并没有什么作用，GC的时候可能才会卸载
+        /// </remarks>
+        /// <param name="info"></param>
+        public void Unload(CultureInfo info)
+        {
+            if (Catalogs.ContainsKey(info.Name))
+            {
+                Catalogs.Remove(info.Name);
+            }
+        }
 
         /// <summary>
         /// 翻译

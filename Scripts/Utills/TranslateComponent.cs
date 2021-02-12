@@ -15,9 +15,12 @@ namespace MukioI18n
         string Path { get; }
     }
 
-    public interface ITranslationProvider
+    public interface ITranslationProvider : ITranslator
     {
+        [Obsolete]
         I18n i18n { get; }
+
+        event Action OnLanguageChange;
     }
 
     public abstract class TranslateComponent<T> : MonoBehaviour, ITranslateComponent where T : MonoBehaviour
@@ -101,12 +104,12 @@ namespace MukioI18n
         private void Awake()
         {
             _key = getKeyInner();
-            provider.i18n.OnLanguageChange += tryTranslate;
+            provider.OnLanguageChange += tryTranslate;
         }
 
         void OnDestroy()
         {
-            provider.i18n.OnLanguageChange -= tryTranslate;
+            provider.OnLanguageChange -= tryTranslate;
         }
 
         void tryTranslate()

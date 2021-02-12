@@ -9,7 +9,6 @@ namespace MukioI18n
         [SerializeField]
         string comment;
 
-
         List<string> keys = new List<string>();
         public override void Translate()
         {
@@ -21,7 +20,7 @@ namespace MukioI18n
             List<Dropdown.OptionData> options = new List<Dropdown.OptionData>();
             foreach (var key in keys)
             {
-                options.Add(new Dropdown.OptionData(provider.i18n._(key)));
+                options.Add(new Dropdown.OptionData(provider._(key)));
             }
             Component.options = options;
             Component.RefreshShownValue();
