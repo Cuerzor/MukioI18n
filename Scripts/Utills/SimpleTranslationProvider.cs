@@ -35,7 +35,7 @@ namespace MukioI18n
         {
             foreach (var lang in langs)
             {
-                i18n.Load(Path.Combine(Application.streamingAssetsPath, folderPath), new CultureInfo(lang));
+                i18n.Load(folderPath, new CultureInfo(lang));
             }
             i18n.SetLang(new CultureInfo(defaultLang));
         }

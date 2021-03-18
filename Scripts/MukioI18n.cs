@@ -79,7 +79,7 @@ namespace MukioI18n
         /// <summary>
         /// 载入一个目录下的指定语言的翻译文件
         /// </summary>
-        /// <param name="directory"></param>
+        /// <param name="directory">相对于StreamingAsset的相对路径</param>
         /// <param name="culture"></param>
         public void Load(string directory, CultureInfo culture)
         {
@@ -105,12 +105,13 @@ namespace MukioI18n
         /// <summary>
         /// 异步加载文件
         /// </summary>
-        /// <param name="file"></param>
+        /// <param name="file">相对于StreamingAsset的相对路径</param>
         /// <param name="culture"></param>
         /// <returns></returns>
         public Task LoadFileAsync(string file, CultureInfo culture)
         {
-            return Task.Run(() => {
+            return Task.Run(() =>
+            {
                 LoadFile(file, culture);
             });
         }
@@ -122,36 +123,7 @@ namespace MukioI18n
         /// <param name="culture"></param>
         public void LoadFile(string file, CultureInfo culture)
         {
-            Stream stream;
-
-            if (Application.platform == RuntimePlatform.Android)
-            {
-                UnityWebRequest request = UnityWebRequest.Get(file);
-                var op = request.SendWebRequest();
-                while (!op.isDone) ;
-
-                if (op.webRequest.isNetworkError)
-                {
-                    throw new Exception(op.webRequest.error);
-                }
-                if (op.webRequest.isHttpError)
-                {
-                    if (op.webRequest.responseCode == 404)
-                    {
-                        throw new FileNotFoundException($"Unable to load file {file}", file); ;
-                    }
-                    else
-                    {
-                        throw new Exception(op.webRequest.error);
-                    }
-                }
-                var data = op.webRequest.downloadHandler.data;
-                stream = new MemoryStream(data);
-            }
-            else
-            {
-                stream = File.OpenRead(file);
-            }
+            Stream stream = FileLoader.ReadStreamingAsset(file);
 
             var catalog = new Catalog(stream, culture);
             if (!Catalogs.ContainsKey(culture.Name))
@@ -173,7 +145,7 @@ namespace MukioI18n
         /// <param name="culture"></param>
         public void Load(CultureInfo culture)
         {
-            Load(Path.Combine(Application.streamingAssetsPath, "i18n"), culture);
+            Load("i18n", culture);
         }
 
         /// <summary>
