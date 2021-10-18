@@ -12,6 +12,9 @@ namespace MukioI18n
         List<string> keys = new List<string>();
         public override void Translate()
         {
+            if (Component == null)
+                return;
+
             if (keys.Count == 0)
             {
                 getKeysInner();
