@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace MukioI18n
 {
+    [RequireComponent(typeof(Dropdown))]
     public class UIDropdownTranslator : TranslateComponent<Dropdown>
     {
         [SerializeField]
