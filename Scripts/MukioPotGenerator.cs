@@ -2,13 +2,18 @@
 using System;
 using System.Text;
 using System.IO;
+using UnityEngine;
 
 namespace MukioI18n
 {
     public class MukioPotGenerator
     {
         bool removeDuplicate = true;
-        HashSet<string> keySet = new HashSet<string>();
+
+        List<PotEntry> entries = new List<PotEntry>();
+
+        Dictionary<PotTranslate, PotTranslate> keySet = new Dictionary<PotTranslate, PotTranslate>();
+
         /// <summary>
         /// 新建一个Pot生成器
         /// </summary>
@@ -45,12 +50,14 @@ namespace MukioI18n
         /// <param name="tr"></param>
         public void AddString(PotTranslate tr)
         {
-            if (keySet.Contains(tr.MsgID) && removeDuplicate)
+            if (keySet.ContainsKey(tr))
             {
-                return;
+                var last = keySet[tr];
+                Debug.LogWarningFormat("Duplicated translate message {0} ({1}) in {2}. Last occur: {3}", tr.MsgID, tr.Context, tr.Reference, last.Reference);
+                if (removeDuplicate) return;
             }
 
-            keySet.Add(tr.MsgID);
+            keySet[tr] = tr;
             addString(tr);
         }
 
@@ -128,7 +135,6 @@ namespace MukioI18n
             }
         }
 
-        List<PotEntry> entries = new List<PotEntry>();
     }
 
     public abstract class PotEntry { }
@@ -156,19 +162,27 @@ namespace MukioI18n
         /// <summary>
         /// 翻译标签（原文）
         /// </summary>
-        public string MsgID = null;
+        public string MsgID { get; set; } = null;
+        /// <summary>
+        /// 上下文
+        /// </summary>
+        public string Context { get; set; } = null;
         /// <summary>
         /// 参考来源
         /// </summary>
-        public string Reference = null;
+        public string Reference { get; set; } = null;
         /// <summary>
-        /// 注释
+        /// 用户注释
         /// </summary>
-        public string Comment = null;
+        public string TranslatorComment { get; set; } = null;
+        /// <summary>
+        /// 字符串提取注释
+        /// </summary>
+        public string ExtractedComment { get; set; } = null;
         /// <summary>
         /// （特殊）标志
         /// </summary>
-        public string Flag = null;
+        public string Flag { get; set; } = null;
 
         /// <summary>
         /// 新建一个翻译条目
@@ -182,7 +196,7 @@ namespace MukioI18n
         /// 新建一个翻译条目
         /// </summary>
         /// <param name="textID">翻译内容</param>
-        /// <param name="reference">参考用上下文</param>
+        /// <param name="reference">参考来源</param>
         public PotTranslate(string textID, string reference)
         {
             MsgID = textID;
@@ -192,24 +206,49 @@ namespace MukioI18n
         /// 新建一个翻译条目
         /// </summary>
         /// <param name="textID">翻译内容</param>
-        /// <param name="reference">参考上下文</param>
-        /// <param name="comment">注释</param>
+        /// <param name="reference">参考来源>
+        /// <param name="comment">用户注释</param>
         public PotTranslate(string textID, string reference, string comment)
         {
             MsgID = textID;
             Reference = reference;
-            Comment = comment;
+            TranslatorComment = comment;
+        }
+
+        /// <summary>
+        /// 新建一个翻译条目
+        /// </summary>
+        /// <param name="textID">翻译内容</param>
+        /// <param name="reference">参考上下文</param>
+        /// <param name="comment">用户注释</param>
+        /// <param name="context">上下文</param>
+        public PotTranslate(string textID, string reference, string comment, string context)
+        {
+            MsgID = textID;
+            Reference = reference;
+            TranslatorComment = comment;
+            Context = context;
         }
 
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            if (!string.IsNullOrEmpty(Comment))
+            if (!string.IsNullOrEmpty(TranslatorComment))
             {
-                var strs = Comment.Split('\n');
+                var strs = TranslatorComment.Split('\n');
                 foreach (var str in strs)
                 {
                     sb.Append("# ");
+                    sb.Append(str);
+                    sb.Append("\n");
+                }
+            }
+            if (!string.IsNullOrEmpty(ExtractedComment))
+            {
+                var strs = ExtractedComment.Split('\n');
+                foreach (var str in strs)
+                {
+                    sb.Append("#. ");
                     sb.Append(str);
                     sb.Append("\n");
                 }
@@ -229,6 +268,11 @@ namespace MukioI18n
                     sb.Append(str);
                     sb.Append("\n");
                 }
+            }
+            if (!string.IsNullOrEmpty(Context))
+            {
+                sb.Append("msgctxt ");
+                appendStr(sb, Context);
             }
 
             sb.Append("msgid ");
@@ -258,6 +302,21 @@ namespace MukioI18n
                 sb.Append(str);
                 sb.Append("\"\n");
             }
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (obj == null && this == null) return true;
+            if (obj == null || this == null) return false;
+            if (!(obj is PotTranslate)) return false;
+
+            var other = obj as PotTranslate;
+            return MsgID == other.MsgID && Context == other.Context;
+        }
+
+        public override int GetHashCode()
+        {
+            return new Tuple<string, string>(MsgID, Context).GetHashCode();
         }
     }
 }

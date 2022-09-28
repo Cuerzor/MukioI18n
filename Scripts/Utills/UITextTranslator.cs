@@ -10,14 +10,29 @@ namespace MukioI18n
         [SerializeField]
         string comment;
 
+        [SerializeField]
+        string context;
+
         public override void Translate()
         {
-            Component.text = provider._(Key);
+            if (string.IsNullOrEmpty(Context))
+            {
+                Component.text = provider._(Key);
+            }
+            else
+            {
+                Component.text = provider._p(Key, Context);
+            }
         }
 
         protected override string getCommentInner()
         {
             return comment;
+        }
+
+        protected override string getContextInner()
+        {
+            return context;
         }
 
         protected override string getKeyInner()

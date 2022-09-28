@@ -34,8 +34,9 @@ namespace MukioI18n
                             foreach (var attr in attrs) // 虽然必定只有一个但还是用Foreach吧
                             {
                                 var tr = new PotTranslate(field.GetValue(null) as string, type.FullName + ":" + field.Name);
-                                if (attr.Comment != null) tr.Comment = attr.Comment;
+                                if (attr.Comment != null) tr.TranslatorComment = attr.Comment;
                                 if (attr.Reference != null) tr.Reference = attr.Reference;
+                                if (attr.Context != null) tr.Context = attr.Context;
                                 pot.AddString(tr);
                             }
                         }

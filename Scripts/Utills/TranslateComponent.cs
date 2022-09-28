@@ -8,6 +8,9 @@ namespace MukioI18n
     public interface ITranslateComponent
     {
         string Key { get; }
+
+        string Context { get; }
+
         IEnumerable<string> Keys { get; }
 
         string Comment { get; }
@@ -98,6 +101,19 @@ namespace MukioI18n
         }
 
         abstract protected string getCommentInner();
+
+        string _context;
+        public string Context
+        {
+            get
+            {
+                if (_context == null)
+                    _context = getContextInner();
+                return _context;
+            }
+        }
+
+        abstract protected string getContextInner();
 
         public abstract void Translate();
 

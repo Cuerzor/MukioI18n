@@ -10,6 +10,9 @@ namespace MukioI18n
         [SerializeField]
         string comment;
 
+        [SerializeField]
+        string context;
+
         List<string> keys = new List<string>();
         public override void Translate()
         {
@@ -22,10 +25,21 @@ namespace MukioI18n
             }
 
             List<Dropdown.OptionData> options = new List<Dropdown.OptionData>();
-            foreach (var key in keys)
+            if (string.IsNullOrEmpty(Context))
             {
-                options.Add(new Dropdown.OptionData(provider._(key)));
+                foreach (var key in keys)
+                {
+                    options.Add(new Dropdown.OptionData(provider._(key)));
+                }
             }
+            else
+            {
+                foreach (var key in keys)
+                {
+                    options.Add(new Dropdown.OptionData(provider._p(key, Context)));
+                }
+            }
+
             Component.options = options;
             Component.RefreshShownValue();
         }
@@ -33,6 +47,11 @@ namespace MukioI18n
         protected override string getCommentInner()
         {
             return comment;
+        }
+        
+        protected override string getContextInner()
+        {
+            return context;
         }
 
         protected override string getKeyInner()
