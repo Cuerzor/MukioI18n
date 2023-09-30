@@ -27,11 +27,11 @@ namespace MukioI18n
                     var op = request.SendWebRequest();
                     while (!op.isDone) ;
 
-                    if (op.webRequest.isNetworkError)
+                    if (op.webRequest.result == UnityWebRequest.Result.ConnectionError)
                     {
                         throw new Exception(op.webRequest.error);
                     }
-                    if (op.webRequest.isHttpError)
+                    if (op.webRequest.result == UnityWebRequest.Result.ProtocolError)
                     {
                         if (op.webRequest.responseCode == 404)
                         {
