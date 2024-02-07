@@ -291,7 +291,7 @@ namespace MukioI18n
                 for (int i = 0; i < strs.Length; i++)
                 {
                     sb.Append("\"");
-                    sb.Append(strs[i]);
+                    sb.Append(strs[i].Replace("\\", "\\\\"));
                     if (i < strs.Length - 1 || str.EndsWith("\n")) sb.Append("\\n");
                     sb.Append("\"\n");
                 }
@@ -299,7 +299,7 @@ namespace MukioI18n
             else
             {
                 sb.Append("\"");
-                sb.Append(str);
+                sb.Append(str.Replace("\\", "\\\\"));
                 sb.Append("\"\n");
             }
         }
