@@ -172,7 +172,7 @@ namespace MukioI18n
         /// </summary>
         public string Reference { get; set; } = null;
         /// <summary>
-        /// 用户注释
+        /// 翻译者留言
         /// </summary>
         public string TranslatorComment { get; set; } = null;
         /// <summary>
@@ -207,12 +207,12 @@ namespace MukioI18n
         /// </summary>
         /// <param name="textID">翻译内容</param>
         /// <param name="reference">参考来源>
-        /// <param name="comment">用户注释</param>
+        /// <param name="comment">注释</param>
         public PotTranslate(string textID, string reference, string comment)
         {
             MsgID = textID;
             Reference = reference;
-            TranslatorComment = comment;
+            ExtractedComment = comment;
         }
 
         /// <summary>
@@ -220,13 +220,13 @@ namespace MukioI18n
         /// </summary>
         /// <param name="textID">翻译内容</param>
         /// <param name="reference">参考上下文</param>
-        /// <param name="comment">用户注释</param>
+        /// <param name="comment">注释</param>
         /// <param name="context">上下文</param>
         public PotTranslate(string textID, string reference, string comment, string context)
         {
             MsgID = textID;
             Reference = reference;
-            TranslatorComment = comment;
+            ExtractedComment = comment;
             Context = context;
         }
 
