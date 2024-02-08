@@ -21,7 +21,7 @@ namespace MukioI18n
             }
             else
             {
-                Component.text = provider._p(Key, Context);
+                Component.text = provider._p(Context, Key);
             }
         }
 

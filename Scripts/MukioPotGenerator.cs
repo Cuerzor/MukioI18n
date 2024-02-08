@@ -290,9 +290,14 @@ namespace MukioI18n
                 var strs = str.Split('\n');
                 for (int i = 0; i < strs.Length; i++)
                 {
+                    var line = strs[i];
+                    var isLast = i == strs.Length - 1;
+                    if (string.IsNullOrEmpty(line) && isLast)
+                        continue;
                     sb.Append("\"");
-                    sb.Append(strs[i].Replace("\\", "\\\\"));
-                    if (i < strs.Length - 1 || str.EndsWith("\n")) sb.Append("\\n");
+                    sb.Append(line.Replace("\\", "\\\\"));
+                    if (!isLast)
+                        sb.Append("\\n");
                     sb.Append("\"\n");
                 }
             }
