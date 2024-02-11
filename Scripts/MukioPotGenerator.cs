@@ -316,12 +316,13 @@ namespace MukioI18n
             if (!(obj is PotTranslate)) return false;
 
             var other = obj as PotTranslate;
-            return MsgID == other.MsgID && Context == other.Context;
+            return MsgID == other.MsgID && ((string.IsNullOrEmpty(Context) && string.IsNullOrEmpty(other.Context)) || Context == other.Context);
         }
 
         public override int GetHashCode()
         {
-            return new Tuple<string, string>(MsgID, Context).GetHashCode();
+            var context = Context ?? string.Empty;
+            return new Tuple<string, string>(MsgID, context).GetHashCode();
         }
     }
 }
