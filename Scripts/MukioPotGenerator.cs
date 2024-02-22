@@ -295,7 +295,7 @@ namespace MukioI18n
                     if (string.IsNullOrEmpty(line) && isLast)
                         continue;
                     sb.Append("\"");
-                    sb.Append(line.Replace("\\", "\\\\"));
+                    sb.Append(escapeString(line));
                     if (!isLast)
                         sb.Append("\\n");
                     sb.Append("\"\n");
@@ -304,10 +304,18 @@ namespace MukioI18n
             else
             {
                 sb.Append("\"");
-                sb.Append(str.Replace("\\", "\\\\"));
+                sb.Append(escapeString(str));
                 sb.Append("\"\n");
             }
         }
+
+        private static string escapeString(string str)
+        {
+            str = str.Replace("\\", "\\\\");
+            str = str.Replace("\"", "\\\"");
+            return str;
+        }
+        
 
         public override bool Equals(object obj)
         {
