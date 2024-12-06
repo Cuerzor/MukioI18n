@@ -1,4 +1,6 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.IO;
+using System.Runtime.CompilerServices;
+using UnityEngine;
 
 namespace MukioI18n
 {
@@ -20,7 +22,7 @@ namespace MukioI18n
             [CallerFilePath]  string callingFilePath = ""
         )
         {
-            reference = callingFilePath + ":" + callingFileLineNumber;
+            reference = Path.GetRelativePath(Application.dataPath, callingFilePath) + ":" + callingFileLineNumber;
         }
         /// <summary>
         /// 将此字符串标记为翻译源字符串
@@ -33,7 +35,7 @@ namespace MukioI18n
         )
         {
             this.comment = comment;
-            reference = callingFilePath + ":" + callingFileLineNumber;
+            reference = Path.GetRelativePath(Application.dataPath, callingFilePath) + ":" + callingFileLineNumber;
         }
         /// <summary>
         /// 将此字符串标记为翻译源字符串。
@@ -51,7 +53,7 @@ namespace MukioI18n
         {
             this.comment = comment;
             this.context = context;
-            reference = callingFilePath + ":" + callingFileLineNumber;
+            reference = Path.GetRelativePath(Application.dataPath, callingFilePath) + ":" + callingFileLineNumber;
         }
 
         public string Comment => comment;
