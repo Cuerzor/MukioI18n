@@ -176,6 +176,10 @@ namespace MukioI18n
         /// </summary>
         public string MsgID { get; set; } = null;
         /// <summary>
+        /// 翻译标签（原文复数）
+        /// </summary>
+        public string MsgIDPlural { get; set; } = null;
+        /// <summary>
         /// 上下文
         /// </summary>
         public string Context { get; set; } = null;
@@ -196,36 +200,6 @@ namespace MukioI18n
         /// </summary>
         public string Flag { get; set; } = null;
 
-        /// <summary>
-        /// 新建一个翻译条目
-        /// </summary>
-        /// <param name="textID">翻译内容</param>
-        public PotTranslate(string textID)
-        {
-            MsgID = textID;
-        }
-        /// <summary>
-        /// 新建一个翻译条目
-        /// </summary>
-        /// <param name="textID">翻译内容</param>
-        /// <param name="reference">参考来源</param>
-        public PotTranslate(string textID, string reference)
-        {
-            MsgID = textID;
-            Reference = reference;
-        }
-        /// <summary>
-        /// 新建一个翻译条目
-        /// </summary>
-        /// <param name="textID">翻译内容</param>
-        /// <param name="reference">参考来源>
-        /// <param name="comment">注释</param>
-        public PotTranslate(string textID, string reference, string comment)
-        {
-            MsgID = textID;
-            Reference = reference;
-            ExtractedComment = comment;
-        }
 
         /// <summary>
         /// 新建一个翻译条目
@@ -234,12 +208,13 @@ namespace MukioI18n
         /// <param name="reference">参考上下文</param>
         /// <param name="comment">注释</param>
         /// <param name="context">上下文</param>
-        public PotTranslate(string textID, string reference, string comment, string context)
+        public PotTranslate(string textID, string reference = null, string comment = null, string context = null, string pluralID = null)
         {
             MsgID = textID;
             Reference = reference;
             ExtractedComment = comment;
             Context = context;
+            MsgIDPlural = pluralID;
         }
 
         public override string ToString()
@@ -289,7 +264,19 @@ namespace MukioI18n
 
             sb.Append("msgid ");
             appendStr(sb, MsgID);
-            sb.Append("msgstr \"\"\n");
+            if (string.IsNullOrEmpty(MsgIDPlural))
+            {
+                sb.Append("msgstr \"\"\n");
+            }
+            else
+            {
+                sb.Append("msgid_plural ");
+                appendStr(sb, MsgIDPlural);
+                for (int i = 0; i < 2; i++)
+                {
+                    sb.Append($"msgstr[{i}] \"\"\n");
+                }
+            }
 
             return sb.ToString();
         }

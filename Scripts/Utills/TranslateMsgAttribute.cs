@@ -13,30 +13,9 @@ namespace MukioI18n
         readonly string comment = null;
         readonly string context = null;
         readonly string reference = null;
+        readonly string plural = null;
+        readonly bool selfPlural = false;
 
-        /// <summary>
-        /// 将此字符串标记为翻译源字符串
-        /// </summary>
-        public TranslateMsgAttribute(
-            [CallerLineNumber] int callingFileLineNumber = 0,
-            [CallerFilePath]  string callingFilePath = ""
-        )
-        {
-            reference = Path.GetRelativePath(Application.dataPath, callingFilePath) + ":" + callingFileLineNumber;
-        }
-        /// <summary>
-        /// 将此字符串标记为翻译源字符串
-        /// </summary>
-        /// <param name="comment">注释</param>
-        public TranslateMsgAttribute(
-            string comment,
-            [CallerLineNumber] int callingFileLineNumber = 0,
-            [CallerFilePath] string callingFilePath = ""
-        )
-        {
-            this.comment = comment;
-            reference = Path.GetRelativePath(Application.dataPath, callingFilePath) + ":" + callingFileLineNumber;
-        }
         /// <summary>
         /// 将此字符串标记为翻译源字符串。
         /// 
@@ -45,14 +24,18 @@ namespace MukioI18n
         /// <param name="comment">注释</param>
         /// <param name="context">上下文</param>
         public TranslateMsgAttribute(
-            string comment, 
-            string context,
+            string comment = null, 
+            string context = null,
+            string plural = null,
+            bool selfPlural = false,
             [CallerLineNumber] int callingFileLineNumber = 0,
             [CallerFilePath] string callingFilePath = ""
         )
         {
             this.comment = comment;
             this.context = context;
+            this.plural = plural;
+            this.selfPlural = selfPlural;
             reference = Path.GetRelativePath(Application.dataPath, callingFilePath) + ":" + callingFileLineNumber;
         }
 
@@ -61,5 +44,9 @@ namespace MukioI18n
         public string Reference => reference;
 
         public string Context => context;
+
+        public string Plural => plural;
+
+        public bool SelfPlural => selfPlural;
     }
 }
