@@ -11,7 +11,7 @@ namespace MukioI18n
         [SerializeField]
         ITranslationProvider provider;
         
-        [Obsolete]
+        [Obsolete("use native translation method")]
         I18n ITranslationProvider.i18n => provider.i18n;
 
         #region Translation

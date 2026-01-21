@@ -7,6 +7,10 @@ namespace MukioI18n
 {
     public class TranslateMsgAttributeFinder
     {
+        /// <summary>
+        /// Find all TranslateMsgAttribute in the current game assemblies and add them to the given pot generator.
+        /// </summary>
+        /// <param name="pot"></param>
         public static void FindAll(MukioPotGenerator pot)
         {
             var assemblies = AppDomain.CurrentDomain.GetAssemblies();

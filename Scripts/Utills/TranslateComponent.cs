@@ -5,6 +5,9 @@ using System.Collections.Generic;
 
 namespace MukioI18n
 {
+    /// <summary>
+    /// The component that can be translated
+    /// </summary>
     public interface ITranslateComponent
     {
         string Key { get; }
@@ -18,14 +21,21 @@ namespace MukioI18n
         string Path { get; }
     }
 
+    /// <summary>
+    /// Translation provider interface
+    /// </summary>
     public interface ITranslationProvider : ITranslator
     {
-        [Obsolete]
+        [Obsolete("Use methods defined in ITranslator")]
         I18n i18n { get; }
 
         event Action OnLanguageChange;
     }
 
+    /// <summary>
+    /// Abstract base class for translate component
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public abstract class TranslateComponent<T> : MonoBehaviour, ITranslateComponent where T : MonoBehaviour
     {
         T _component = null;

@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace MukioI18n
 {
+    /// <summary>
+    /// Generic .pot file generator
+    /// </summary>
     public class MukioPotGenerator
     {
         bool removeDuplicate = true;
@@ -137,8 +140,14 @@ namespace MukioI18n
 
     }
 
+    /// <summary>
+    /// POT file entry
+    /// </summary>
     public abstract class PotEntry { }
 
+    /// <summary>
+    /// Pot file header entry
+    /// </summary>
     public class PotHeader : PotEntry
     {
         public string Key;
@@ -157,6 +166,9 @@ namespace MukioI18n
         }
     }
 
+    /// <summary>
+    /// Pot file translate entry
+    /// </summary>
     public class PotTranslate : PotEntry
     {
         /// <summary>

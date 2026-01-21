@@ -1,12 +1,10 @@
-﻿using System.Collections;
+﻿using NGettext;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
-using NGettext;
 using System.Globalization;
 using System.IO;
-using System;
-using UnityEngine.Networking;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace MukioI18n
 {
@@ -71,11 +69,33 @@ namespace MukioI18n
         /// <returns></returns>
         string _pn(string context, string text, string pluralText, long n);
 
+        /// <summary>
+        /// 带上下文和复数形式的翻译
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="text"></param>
+        /// <param name="pluralText"></param>
+        /// <param name="n"></param>
+        /// <param name="args"></param>
+        /// <returns></returns>
         string _pn(string context, string text, string pluralText, long n, params object[] args);
     }
 
+    /// <summary>
+    /// 通用的翻译器实现
+    /// </summary>
     public class I18n : ITranslator
     {
+        IFileLoader loader { get; }
+
+        public I18n(IFileLoader fileLoader = null)
+        {
+            if (fileLoader == null)
+                fileLoader = new StreamingAssetFileLoader();
+
+            loader = fileLoader;
+        }
+
         /// <summary>
         /// 载入一个目录下的指定语言的翻译文件
         /// </summary>
@@ -123,7 +143,7 @@ namespace MukioI18n
         /// <param name="culture"></param>
         public void LoadFile(string file, CultureInfo culture)
         {
-            Stream stream = FileLoader.ReadStreamingAsset(file);
+            Stream stream = loader.Load(file);
 
             var catalog = new Catalog(stream, culture);
             if (!Catalogs.ContainsKey(culture.Name))
