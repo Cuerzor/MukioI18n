@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 
-using System.IO;
 using System.Globalization;
 using System;
 
@@ -29,7 +28,7 @@ namespace MukioI18n
         [SerializeField]
         string defaultLang = "zh-CN";
 
-        public I18n i18n { get; } = new I18n();
+        public I18n i18n { get; set; } = new I18n();
 
         void Awake()
         {
@@ -92,6 +91,8 @@ namespace MukioI18n
                 i18n.OnLanguageChange -= value;
             }
         }
+
+        public CultureInfo CurrentLang => i18n.CurrentLang;
         #endregion
     }
 }

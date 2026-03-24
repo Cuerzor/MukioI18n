@@ -130,12 +130,14 @@ namespace MukioI18n
         private void Awake()
         {
             _key = getKeyInner();
-            provider.OnLanguageChange += tryTranslate;
+            if (provider != null)
+                provider.OnLanguageChange += tryTranslate;
         }
 
         void OnDestroy()
         {
-            provider.OnLanguageChange -= tryTranslate;
+            if (provider != null)
+                provider.OnLanguageChange -= tryTranslate;
         }
 
         void tryTranslate()

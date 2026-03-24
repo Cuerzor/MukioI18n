@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using UnityEngine;
 
 namespace MukioI18n
@@ -66,6 +67,8 @@ namespace MukioI18n
                 provider.OnLanguageChange -= value;
             }
         }
+
+        public CultureInfo CurrentLang => provider.CurrentLang;
         #endregion
     }
 }

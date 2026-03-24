@@ -14,6 +14,11 @@ namespace MukioI18n
     public interface ITranslator
     {
         /// <summary>
+        /// 当前语言
+        /// </summary>
+        CultureInfo CurrentLang { get; }
+
+        /// <summary>
         /// 翻译
         /// </summary>
         /// <param name="text"></param>
