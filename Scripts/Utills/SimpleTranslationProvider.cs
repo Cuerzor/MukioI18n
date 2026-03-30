@@ -34,7 +34,14 @@ namespace MukioI18n
         {
             foreach (var lang in langs)
             {
-                i18n.Load(folderPath, new CultureInfo(lang));
+                try
+                {
+                    i18n.Load(folderPath, new CultureInfo(lang));
+                }
+                catch (Exception e) 
+                { 
+                    UnityEngine.Debug.LogError($"载入语言{lang}失败: {e}");
+                }
             }
             i18n.SetLang(new CultureInfo(defaultLang));
         }
