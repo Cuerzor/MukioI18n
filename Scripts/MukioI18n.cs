@@ -89,7 +89,7 @@ namespace MukioI18n
     /// <summary>
     /// 通用的翻译器实现
     /// </summary>
-    public class I18n : ITranslator
+    public class I18n : ITranslator, ITranslationProvider
     {
         IFileLoader loader { get; }
 
@@ -106,9 +106,9 @@ namespace MukioI18n
         /// </summary>
         /// <param name="directory">相对于StreamingAsset的相对路径</param>
         /// <param name="culture"></param>
-        public void Load(string directory, CultureInfo culture)
+        public void Load(string directory, CultureInfo culture, string prefix = "")
         {
-            var fullPath = Path.Combine(directory, culture.Name + ".mo");
+            var fullPath = Path.Combine(directory, prefix + culture.Name + ".mo");
             try
             {
                 LoadFile(fullPath, culture);
@@ -117,7 +117,7 @@ namespace MukioI18n
             {
                 try
                 {
-                    fullPath = Path.Combine(directory, culture.Name.Replace("-", "_") + ".mo");
+                    fullPath = Path.Combine(directory, prefix + culture.Name.Replace("-", "_") + ".mo");
                     LoadFile(fullPath, culture);
                 }
                 catch (FileNotFoundException)

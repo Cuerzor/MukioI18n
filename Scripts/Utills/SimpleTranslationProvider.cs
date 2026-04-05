@@ -17,6 +17,13 @@ namespace MukioI18n
         string folderPath = "i18n";
 
         /// <summary>
+        /// 文件名前缀.
+        /// 当提供后，载入语言文件时会尝试载入{folderPath}/{filePrefix}{lang}.mo
+        /// </summary>
+        [SerializeField]
+        string filePrefix = "";
+
+        /// <summary>
         /// 载入的语言
         /// </summary>
         [SerializeField]
@@ -26,7 +33,8 @@ namespace MukioI18n
         /// 默认语言
         /// </summary>
         [SerializeField]
-        string defaultLang = "zh-CN";
+        string defaultLang = "zh-CN"; 
+
 
         public I18n i18n { get; set; } = new I18n();
 
@@ -36,7 +44,7 @@ namespace MukioI18n
             {
                 try
                 {
-                    i18n.Load(folderPath, new CultureInfo(lang));
+                    i18n.Load(folderPath, new CultureInfo(lang), filePrefix);
                 }
                 catch (Exception e) 
                 { 

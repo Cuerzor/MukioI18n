@@ -26,9 +26,6 @@ namespace MukioI18n
     /// </summary>
     public interface ITranslationProvider : ITranslator
     {
-        [Obsolete("Use methods defined in ITranslator")]
-        I18n i18n { get; }
-
         event Action OnLanguageChange;
     }
 
