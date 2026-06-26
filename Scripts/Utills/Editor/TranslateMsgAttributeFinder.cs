@@ -47,7 +47,7 @@ namespace MukioI18n
                                 if (attr.Context != null) 
                                     tr.Context = attr.Context;
                                 if (attr.Plural != null)
-                                    tr.MsgIDPlural = attr.Context;
+                                    tr.MsgIDPlural = attr.Plural;
                                 else if (attr.SelfPlural)
                                     tr.MsgIDPlural = textID;
                                 pot.AddString(tr);
